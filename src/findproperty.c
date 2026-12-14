@@ -9,7 +9,9 @@
 
 #include <exec/types.h>
 #include <common/compiler.h>
+#ifndef __amigaos4__
 #include <proto/devicetree.h>
+#endif
 
 #include "devicetree.h"
 
@@ -37,7 +39,11 @@ APTR L_FindPropertyRecursive(REGARG(of_node_t *node, "a0"), REGARG(CONST_STRPTR 
 {
     do {
         /* Find the property first */
+#ifdef __amigaos4__
+        APTR prop = L_FindProperty(node, propname, DeviceTreeBase);
+#else
         APTR prop = DT_FindProperty(node, propname);
+#endif
 
         if (prop)
         {
@@ -46,7 +52,11 @@ APTR L_FindPropertyRecursive(REGARG(of_node_t *node, "a0"), REGARG(CONST_STRPTR 
         }
         
         /* Property was not found, go to the parent and repeat */
+#ifdef __amigaos4__
+        node = L_GetParent(node, DeviceTreeBase);
+#else
         node = (of_node_t *)DT_GetParent(node);
+#endif
     } while (node);
 
     return NULL;
