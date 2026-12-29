@@ -2,7 +2,11 @@
 list(TRANSFORM query_sources PREPEND "${PROJECT_SOURCE_DIR}/")
 add_executable(devicetree.resource.kmod main.c tree.c ${query_sources})
 target_include_directories(devicetree.resource.kmod PRIVATE .. ${PROJECT_SOURCE_DIR}/include)
-target_compile_definitions(devicetree.resource.kmod PRIVATE VERSION_STRING="${VERSTRING}")
+target_compile_definitions(devicetree.resource.kmod PRIVATE
+    VERSION_STRING="${VERSTRING}"
+    DT_VERSION=${PROJECT_VERSION_MAJOR}
+    DT_REVISION=${PROJECT_VERSION_MINOR}
+)
 target_compile_options(devicetree.resource.kmod PRIVATE -O2 -ffreestanding -fno-common -fno-pic -msdata=none
     -fno-unwind-tables -fno-asynchronous-unwind-tables -Wall -Werror)
 target_link_options(devicetree.resource.kmod PRIVATE -nostdlib -nostartfiles -Wl,--emit-relocs,-e,0
