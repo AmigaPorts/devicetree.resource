@@ -22,8 +22,9 @@ set(query_sources
     src/interrupt.c
 )
 
+include(cmake/CPM-init.cmake)
+sfdc(sfd/devicetree_lib.sfd FD)
 if(AMIGAOS4)
-    add_library(devicetree INTERFACE)
     target_include_directories(devicetree INTERFACE
         "${CMAKE_CURRENT_SOURCE_DIR}/include/os4"
         "${CMAKE_CURRENT_SOURCE_DIR}/include")
@@ -34,8 +35,6 @@ endif()
 configure_file(include/resources/devicetree.h include/resources/devicetree.h COPYONLY)
 
 include(cmake/bin2h.cmake)
-include(cmake/sfdc.cmake)
-sfdc(sfd/devicetree_lib.sfd)
 add_executable(devicetree.resource src/main.c src/init.c ${query_sources} src/addram.c)
 
 bin_to_header(devicetree.resource)
@@ -56,5 +55,5 @@ set_target_properties(devicetree.resource PROPERTIES LINK_DEPENDS ${CMAKE_CURREN
 # no install for devicetree.resource itself, it goes to ROM
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/sfd DESTINATION Developer)
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/Autodocs DESTINATION Developer)
-install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/FD DESTINATION Developer)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/FD/devicetree_lib.fd" DESTINATION Developer/FD RENAME devicetree.fd)
 install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include DESTINATION Developer)
