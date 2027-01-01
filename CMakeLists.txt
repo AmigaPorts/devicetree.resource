@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.30.0)
-project(devicetree VERSION 1.7.0)
+project(devicetree VERSION 2.0.0)
 
 include(cmake/verstring.cmake)
 get_verstring(VERSTRING)
@@ -14,6 +14,12 @@ set(query_sources
     src/getchild.c
     src/getproperty.c
     src/getparent.c
+    src/getkeyname.c
+    src/cells.c
+    src/find.c
+    src/property.c
+    src/translate.c
+    src/interrupt.c
 )
 
 if(AMIGAOS4)
@@ -21,15 +27,16 @@ if(AMIGAOS4)
     target_include_directories(devicetree INTERFACE
         "${CMAKE_CURRENT_SOURCE_DIR}/include/os4"
         "${CMAKE_CURRENT_SOURCE_DIR}/include")
-    list(APPEND query_sources src/getkeyname.c)
     add_subdirectory(src/os4)
     return()
 endif()
 
+configure_file(include/resources/devicetree.h include/resources/devicetree.h COPYONLY)
+
 include(cmake/bin2h.cmake)
 include(cmake/sfdc.cmake)
 sfdc(sfd/devicetree_lib.sfd)
-add_executable(devicetree.resource src/main.c src/init.c ${query_sources} src/addram.c src/getkeyname.c)
+add_executable(devicetree.resource src/main.c src/init.c ${query_sources} src/addram.c)
 
 bin_to_header(devicetree.resource)
 

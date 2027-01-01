@@ -78,10 +78,94 @@ static APTR findPropertyRecursive(struct DeviceTreeIFace* self, APTR key, CONST_
     return L_FindPropertyRecursive(key, name, base(self));
 }
 
+static APTR findKeyByCompatible(struct DeviceTreeIFace* self, APTR prev, CONST_STRPTR name)
+{
+    return L_FindKeyByCompatible(prev, name, base(self));
+}
+
+static APTR findKeyByPHandle(struct DeviceTreeIFace* self, ULONG phandle)
+{
+    return L_FindKeyByPHandle(phandle, base(self));
+}
+
+static APTR findKeyByAlias(struct DeviceTreeIFace* self, CONST_STRPTR alias)
+{
+    return L_FindKeyByAlias(alias, base(self));
+}
+
+static LONG isCompatible(struct DeviceTreeIFace* self, APTR key, CONST_STRPTR name)
+{
+    return L_IsCompatible(key, name, base(self));
+}
+
+static LONG isAvailable(struct DeviceTreeIFace* self, APTR key)
+{
+    return L_IsAvailable(key, base(self));
+}
+
+static LONG getRegAddress(struct DeviceTreeIFace* self, APTR key, ULONG index, APTR* address, ULONG* size)
+{
+    return L_GetRegAddress(key, index, address, size, base(self));
+}
+
+static LONG getBusAddress(struct DeviceTreeIFace* self, APTR bus, ULONG addrHigh, ULONG addrLow, ULONG length, APTR* address)
+{
+    return L_GetBusAddress(bus, addrHigh, addrLow, length, address, base(self));
+}
+
+static LONG getDMARange(struct DeviceTreeIFace* self, APTR key, ULONG index, struct DTDMARange* range)
+{
+    return L_GetDMARange(key, index, range, base(self));
+}
+
+static LONG getInterrupt(struct DeviceTreeIFace* self, APTR key, ULONG index, struct DTInterrupt* interrupt)
+{
+    return L_GetInterrupt(key, index, interrupt, base(self));
+}
+
+static LONG getPCIInterrupt(struct DeviceTreeIFace* self, APTR bridge, ULONG devfn, ULONG pin, struct DTInterrupt* interrupt)
+{
+    return L_GetPCIInterrupt(bridge, devfn, pin, interrupt, base(self));
+}
+
+static LONG getReference(struct DeviceTreeIFace* self, APTR key, CONST_STRPTR property, CONST_STRPTR cellsName, ULONG index, struct DTReference* reference)
+{
+    return L_GetReference(key, property, cellsName, index, reference, base(self));
+}
+
+static ULONG getPropULONG(struct DeviceTreeIFace* self, APTR key, CONST_STRPTR property, ULONG defaultValue)
+{
+    return L_GetPropULONG(key, property, defaultValue, base(self));
+}
+
+static LONG findDMARange(struct DeviceTreeIFace* self, APTR key, APTR address, ULONG length, ULONG addressBits, struct DTDMARange* range)
+{
+    return L_FindDMARange(key, address, length, addressBits, range, base(self));
+}
+
+static LONG isPinFree(struct DeviceTreeIFace* self, APTR controller, ULONG pin)
+{
+    return L_IsPinFree(controller, pin, base(self));
+}
+
 static const APTR methods[] = {
     obtain, release, NULL, NULL,
     openKey, closeKey, getChild, findProperty, getProperty, getPropLen,
     getPropName, getPropValue, getParent, getKeyName, findPropertyRecursive,
+    findKeyByCompatible,
+    findKeyByPHandle,
+    findKeyByAlias,
+    isCompatible,
+    isAvailable,
+    getRegAddress,
+    getBusAddress,
+    getDMARange,
+    getInterrupt,
+    getPCIInterrupt,
+    getReference,
+    getPropULONG,
+    findDMARange,
+    isPinFree,
     (APTR)-1
 };
 
